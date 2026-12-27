@@ -25,7 +25,8 @@ function ball(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.SphereGe
 function tree(parent,x,z,s=1, snowy=false){box(parent,x,.9*s,z,.48*s,1.8*s,.48*s,M.wood);ball(parent,x,2.35*s,z,1.35*s,1.55*s,1.35*s,snowy?M.white:M.leaf)}
 function house(parent,x,z,color=0xeacb88){box(parent,x,1.05,z,4,2.2,3.5,mat(color));const roof=new THREE.Mesh(new THREE.ConeGeometry(3.15,1.65,4),mat(0x9e4933));roof.position.set(x,3,z);roof.rotation.y=Math.PI/4;roof.castShadow=true;parent.add(roof);box(parent,x,0.75,z+1.78,.85,1.5,.13,M.wood);box(parent,x-1.1,1.55,z+1.8,.68,.68,.13,mat(0x91d7e8))}
 function rock(parent,x,y,z,sx,sy,sz,m=M.stone){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),m);r.position.set(x,y,z);r.scale.set(sx,sy,sz);r.castShadow=true;r.receiveShadow=true;parent.add(r)}
-function addCapitale(){const npc=new THREE.Group();const skin=mat(0x75b94c),cape=mat(0x315caa),gold=mat(0xffd34e);ball(npc,0,1.05,0,.52,.68,.43,skin);ball(npc,0,1.95,0,.48,.48,.42,skin);ball(npc,-.34,2.3,0,.16,.17,.14,skin);ball(npc,.34,2.3,0,.16,.17,.14,skin);ball(npc,0,1.87,.36,.25,.17,.12,mat(0xe8c49a));for(const x of [-.17,.17])ball(npc,x,2.04,.37,.055,.07,.04,mat(0x151515));box(npc,0,.85,-.12,.86,.8,.2,cape);const crown=new THREE.Mesh(new THREE.ConeGeometry(.35,.5,5),gold);crown.position.set(0,2.48,0);npc.add(crown);npc.position.set(0,0,3);worldGroup.add(npc);}\nfunction makeWorld(id){
+function addCapitale(){const npc=new THREE.Group();const skin=mat(0x75b94c),cape=mat(0x315caa),gold=mat(0xffd34e);ball(npc,0,1.05,0,.52,.68,.43,skin);ball(npc,0,1.95,0,.48,.48,.42,skin);ball(npc,-.34,2.3,0,.16,.17,.14,skin);ball(npc,.34,2.3,0,.16,.17,.14,skin);ball(npc,0,1.87,.36,.25,.17,.12,mat(0xe8c49a));for(const x of [-.17,.17])ball(npc,x,2.04,.37,.055,.07,.04,mat(0x151515));box(npc,0,.85,-.12,.86,.8,.2,cape);const crown=new THREE.Mesh(new THREE.ConeGeometry(.35,.5,5),gold);crown.position.set(0,2.48,0);npc.add(crown);npc.position.set(0,0,3);worldGroup.add(npc);}
+function makeWorld(id){
  while(worldGroup.children.length)worldGroup.remove(worldGroup.children[0]);
  const groundMat=id===2?M.ice:id===3?M.sand:M.grass;
  const sky=id===2?0xb7e6ff:id===3?0xf6c477:0x8bd4f5;scene.background.setHex(sky);scene.fog.color.setHex(sky);
@@ -37,7 +38,8 @@ function addCapitale(){const npc=new THREE.Group();const skin=mat(0x75b94c),cape
   house(worldGroup,-9,-10,0xf2d18b);house(worldGroup,0,-15,0xe6a6a0);house(worldGroup,10,-9,0xb7d8e8);house(worldGroup,-16,3,0xe9c5ed);house(worldGroup,15,7,0xf0d7a2);
   const pond=new THREE.Mesh(new THREE.CircleGeometry(8,48),M.water);pond.rotation.x=-Math.PI/2;pond.position.set(22,-.05,-19);worldGroup.add(pond);
   // central stone plaza and map portal stones
-  box(worldGroup,0,.03,3,18,.45,13,mat(0xb7aa91));\n  addCapitale();
+  box(worldGroup,0,.03,3,18,.45,13,mat(0xb7aa91));
+  addCapitale();
   for(let i=0;i<4;i++){const x=-15+i*10;rock(worldGroup,x,1,-28,2,2.6,1.4,mat([0x55b66b,0x8bd9f5,0xf0b45a,0xd6c8a2][i]));}
  } else if(id===1){ // Kaplumbağa Köyü
   for(let i=0;i<22;i++){let a=i*2.4,r=17+(i%5)*5;tree(worldGroup,Math.cos(a)*r,Math.sin(a)*r,.9+(i%3)*.18)}
