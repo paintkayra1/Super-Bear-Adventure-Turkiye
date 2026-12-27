@@ -77,7 +77,7 @@ ball(bear,0,1.86,.4,.31,.22,.17,muzzle);ball(bear,0,1.93,.55,.11,.08,.07,nose);
 for(const x of [-.2,.2]){ball(bear,x,2.12,.39,.065,.085,.05,eye);ball(bear,x-.02,2.15,.435,.022,.025,.018,M.white)}
 const limbs=[];
 for(const x of [-.43,.43]){const arm=new THREE.Group();arm.position.set(x,1.42,0);ball(arm,0,-.38,0,.2,.48,.21,fur);bear.add(arm);limbs.push(arm);const leg=new THREE.Group();leg.position.set(x*.67,.48,0);ball(leg,0,-.2,.08,.24,.34,.3,fur);ball(leg,0,-.34,.25,.27,.13,.35,nose);bear.add(leg);limbs.push(leg)}
-bear.scale.setScalar(1.22);bear.position.set(0,0,8);
+bear.scale.setScalar(1.22);bear.scale.setScalar(1.22);bear.position.set(0,0,8);
 let coins=[],coinCount=0,worldId=0,slot='A',playing=false,velY=0,grounded=true,yaw=0,moveX=0,moveY=0,camDrag=false,lastX=0,rollTime=0,lives=3,capitaleRewarded=false,invulnerable=0;
 const menu=document.querySelector('#menu'),pause=document.querySelector('#pause'),mapPanel=document.querySelector('#mapPanel');
 const worldNames=['AYI KÖYÜ','KAPLUMBAĞA KÖYÜ','KAR VADİSİ','BEEMOTHEP ÇÖLÜ'];
@@ -117,8 +117,8 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   if(lives<=0){playing=false;pause.classList.remove('hidden');document.querySelector('.pause-card h2').textContent='CANLARIN BİTTİ!';showMsg('Kayıtlı konumundan yeniden başlamak için devam et.');lives=3;renderLives();}
  }
  // Third-person camera stays behind bear, never blocks the character
- const desired=new THREE.Vector3(bear.position.x-Math.sin(yaw)*8,bear.position.y+4.1,bear.position.z+Math.cos(yaw)*8);
- camera.position.lerp(desired,.11);camera.lookAt(bear.position.x,bear.position.y+1.15,bear.position.z);
+ const desired=new THREE.Vector3(bear.position.x-Math.sin(yaw)*5.2,bear.position.y+2.65,bear.position.z+Math.cos(yaw)*5.2);
+ camera.position.lerp(desired,.16);camera.lookAt(bear.position.x,bear.position.y+1.35,bear.position.z);
  renderer.render(scene,camera);
 }
 coins=makeWorld(0);renderLives();updateSlotLabels();animate();
