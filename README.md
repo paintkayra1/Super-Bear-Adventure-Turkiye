@@ -1,30 +1,31 @@
-# Super Bear Adventure Türkiye Edition
+# ChatSBA
 
-An original colorful 3D bear-adventure prototype built with Three.js and packaged for Android with Capacitor. It is inspired by third-person platform adventures and does not include proprietary Super Bear Adventure assets.
+ChatSBA is an original 3D bear-adventure prototype built with Three.js and packaged for Android with Capacitor. It uses original procedural game graphics.
 
 ## Run locally
 ```bash
 npm install
 npm run dev
-``
+```
 
-## Android build
+## Android build (Java 21)
 ```bash
 npm install
 npm run build
 npx cap add android
 npx cap sync android
 cd android && ./gradlew assembleDebug
-``
+```
 
 GitHub Actions builds a debug APK on pushes to `main`. Download it from the workflow run's Artifacts section.
 
-## Current prototype
+## Current build
+- ChatSBA title and Android app name
 - Third-person bear character and follow camera
-- Procedural village island, houses, trees, lake and hills
-- Touch joystick, camera drag, jump and roll controls
-- Collectible coins and a hidden key
-- Local save / resume
-- Offline gameplay after installation
+- Touch joystick with conventional up/forward and down/back movement
+- Reversed camera swipe direction
+- Jump, roll, collectible coins, three save slots
+- Ayı Köyü hub, Kaplumbağa Köyü, Kar Vadisi and Beemothep Çölü
+- 3 base hearts; Capitale grants up to 6 hearts in Ayı Köyü
 
-Additional regions, polished animation, enemies, quests and boss encounters are planned for later milestones.
+This is an evolving prototype; further art, animation, world detail, enemies, quests and gameplay systems still need development.
