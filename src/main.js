@@ -18,7 +18,9 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWid
 scene.add(new THREE.HemisphereLight(0xe5f6ff,0x76634b,2.1));
 const sun=new THREE.DirectionalLight(0xfff0d0,2.7);sun.position.set(-30,45,25);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);scene.add(sun);
 const mat=(c,r=.86)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const M={grass:mat(0x69bd52),grass2:mat(0x348d42),soil:mat(0x9b7449),wood:mat(0x80502d),leaf:mat(0x278b45),stone:mat(0x8b8c83),gold:mat(0xffc72d,.35),ice:mat(0xbdeaff),sand:mat(0xe5ae58),dark:mat(0x594333),white:mat(0xf3f3ed),water:new THREE.MeshStandardMaterial({color:0x36bde7,roughness:.24})};
+function terrainMaterial(base,seed){const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);let n=seed;for(let i=0;i<9000;i++){n=(n*1664525+1013904223)>>>0;const x=n%256;n=(n*1664525+1013904223)>>>0;const y=n%256;const a=.035+(n%100)/1600;ctx.fillStyle=(n&1)?'rgba(255,255,255,'+a+')':'rgba(35,28,18,'+a+')';ctx.beginPath();ctx.arc(x,y,1+(n%3),0,Math.PI*2);ctx.fill();}const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(9,9);tex.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:tex,color:0xffffff,roughness:.98});}
+
+const M={grass:terrainMaterial('#75b85a',145),grass2:mat(0x348d42),soil:mat(0x9b7449),wood:mat(0x80502d),leaf:mat(0x278b45),stone:mat(0x8b8c83),gold:mat(0xffc72d,.35),ice:terrainMaterial('#c6e9f2',281),sand:terrainMaterial('#e7b96f',719),dark:mat(0x594333),white:mat(0xf3f3ed),water:new THREE.MeshStandardMaterial({color:0x36bde7,roughness:.24})};
 const worldGroup=new THREE.Group();scene.add(worldGroup);
 function box(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function ball(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
@@ -117,7 +119,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   if(lives<=0){playing=false;pause.classList.remove('hidden');document.querySelector('.pause-card h2').textContent='CANLARIN BİTTİ!';showMsg('Kayıtlı konumundan yeniden başlamak için devam et.');lives=6;renderLives();}
  }
  // Third-person camera stays behind bear, never blocks the character
- const desired=new THREE.Vector3(bear.position.x+Math.sin(yaw)*5.1,bear.position.y+2.7,bear.position.z-Math.cos(yaw)*5.1);
+ const desired=new THREE.Vector3(bear.position.x-Math.sin(yaw)*5.1,bear.position.y+2.7,bear.position.z+Math.cos(yaw)*5.1);
  camera.position.lerp(desired,.19);camera.lookAt(bear.position.x,bear.position.y+1.35,bear.position.z);
  renderer.render(scene,camera);
 }
