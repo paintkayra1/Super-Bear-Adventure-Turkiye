@@ -47,6 +47,9 @@ function makeWorld(id){
   for(let i=0;i<22;i++){let a=i*2.4,r=17+(i%5)*5;tree(worldGroup,Math.cos(a)*r,Math.sin(a)*r,.9+(i%3)*.18)}
   house(worldGroup,-12,-10,0xe5c77f);house(worldGroup,0,-18,0xb2d8a2);house(worldGroup,13,-8,0xe6a2a2);house(worldGroup,-17,9,0xd4c0ed);house(worldGroup,16,13,0xf0d18b);
   for(let i=0;i<10;i++)rock(worldGroup,-30+i*6,1,23+Math.sin(i)*4,3,2,3,M.grass2);
+  // Turtle Village: cave mouth, winding stream and broad stone footbridge
+  const cave=new THREE.Mesh(new THREE.TorusGeometry(4,.9,12,32,Math.PI),M.stone);cave.position.set(-28,3,8);cave.rotation.z=Math.PI;worldGroup.add(cave);box(worldGroup,-28,.1,8,8,1,2,M.dark);
+  const bridge=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,13,24),mat(0xb5a98b));bridge.rotation.z=Math.PI/2;bridge.position.set(8,.5,-4);worldGroup.add(bridge);
   const pond=new THREE.Mesh(new THREE.CircleGeometry(10,48),M.water);pond.rotation.x=-Math.PI/2;pond.position.set(20,0,-22);worldGroup.add(pond);
   // turtle-shaped hill landmark
   ball(worldGroup,0,1,-34,7,2.8,8,M.grass2);for(let i=0;i<4;i++)ball(worldGroup,(i%2?1:-1)*5,.6,-34+(i<2?-4:4),1.5,.8,1.5,M.grass);
@@ -54,11 +57,17 @@ function makeWorld(id){
   for(let i=0;i<20;i++){let a=i*2.4,r=19+(i%4)*7;tree(worldGroup,Math.cos(a)*r,Math.sin(a)*r,1.1,true)}
   for(let i=0;i<15;i++){let x=-35+(i%5)*17,z=-35+Math.floor(i/5)*28;rock(worldGroup,x,5,z,6,10+(i%3)*4,6,mat(0xd8eff7))}
   const frozen=new THREE.Mesh(new THREE.CircleGeometry(12,48),new THREE.MeshStandardMaterial({color:0x7bd5ed,roughness:.2}));frozen.rotation.x=-Math.PI/2;frozen.position.set(13,0,-16);worldGroup.add(frozen);
-  house(worldGroup,-12,-9,0xd5e9f2);house(worldGroup,12,8,0xa8cde0);
+  // Snow Valley: rounded igloos, frozen pond and timber sawmill
+  for(const [x,z] of [[-12,-9],[12,8],[-27,17]]){const dome=new THREE.Mesh(new THREE.SphereGeometry(4,24,16,0,Math.PI*2,0,Math.PI/2),mat(0xe9f7fb));dome.position.set(x,0,z);dome.castShadow=true;worldGroup.add(dome);const door=new THREE.Mesh(new THREE.CircleGeometry(1.05,20),M.dark);door.position.set(x,1.1,z+3.6);worldGroup.add(door);}
+  box(worldGroup,27,2,-12,12,4,8,M.wood);for(let x of [23,27,31]){const log=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,9,10),mat(0xc99a62));log.rotation.z=Math.PI/2;log.position.set(x,2.4,-7);worldGroup.add(log);}
  } else { // Beemothep Çölü
   for(let i=0;i<18;i++){let x=-42+i*5,z=Math.sin(i*1.7)*27;rock(worldGroup,x,1,z,5,1.2,4,mat(0xeab968))}
   // dunes
   for(let i=0;i<11;i++)ball(worldGroup,-38+i*8,-.2,-26+(i%3)*22,10,2.5,8,mat(i%2?0xd99d4d:0xf0c16d));
+  // Oasis, sandstone pyramid, columns, stairs and a small pirate ship
+  const oasis=new THREE.Mesh(new THREE.CircleGeometry(8,40),M.water);oasis.rotation.x=-Math.PI/2;oasis.position.set(-25,.02,14);worldGroup.add(oasis);for(let i=0;i<9;i++)tree(worldGroup,-25+Math.cos(i*.7)*11,14+Math.sin(i*.7)*11,.8);
+  const pyramid=new THREE.Mesh(new THREE.ConeGeometry(15,19,4),mat(0xc99a5d));pyramid.position.set(28,8,-24);pyramid.rotation.y=Math.PI/4;pyramid.castShadow=true;worldGroup.add(pyramid);
+  const hull=new THREE.Mesh(new THREE.CylinderGeometry(3.5,5,18,8),mat(0x754629));hull.rotation.z=Math.PI/2;hull.position.set(-28,1,34);worldGroup.add(hull);const mast=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,13,8),M.wood);mast.position.set(-28,7,34);worldGroup.add(mast);const sail=new THREE.Mesh(new THREE.PlaneGeometry(7,8),mat(0xf2e3c1));sail.position.set(-28,8,34);worldGroup.add(sail);
   // ancient sandstone temple, columns and stairs
   box(worldGroup,0,2,-28,22,4,14,mat(0xb58a55));box(worldGroup,0,4.5,-28,25,1,16,mat(0xd1a46b));
   for(let x of [-8,-3,3,8]){const col=new THREE.Mesh(new THREE.CylinderGeometry(.8,.95,7,12),mat(0x927044));col.position.set(x,3.5,-19);col.castShadow=true;worldGroup.add(col)}
