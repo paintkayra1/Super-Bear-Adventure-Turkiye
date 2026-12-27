@@ -107,7 +107,7 @@ document.querySelectorAll('.slot').forEach(b=>b.addEventListener('click',()=>{do
 document.querySelector('#play').onclick=()=>loadSlot(slot);
 document.querySelector('#openSettings').onclick=()=>{settings.classList.remove('hidden');};
 document.querySelector('#pauseSettings').onclick=()=>{pause.classList.add('hidden');settings.classList.remove('hidden');};
-document.querySelector('#closeSettings').onclick=()=>{saveCameraPrefs();settings.classList.add('hidden')};
+document.querySelector('#closeSettings').onclick=()=>{saveCameraPrefs();settings.classList.add('hidden');if(menu.classList.contains('hidden')&&pause.classList.contains('hidden'))playing=true;};
 document.querySelector('#settingsDone').onclick=()=>{saveCameraPrefs();settings.classList.add('hidden');if(!menu.classList.contains('hidden'))return;if(!pause.classList.contains('hidden'))return;playing=true;};
 document.querySelector('#continue').onclick=()=>{pause.classList.add('hidden');playing=true};
 document.querySelector('#save').onclick=saveGame;
