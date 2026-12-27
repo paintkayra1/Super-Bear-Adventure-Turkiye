@@ -3,16 +3,16 @@ import './style.css';
 
 const root=document.querySelector('#app');
 root.innerHTML=`
-<div id="hud"><div class="hud-left"><div class="brand">🐻 SUPER BEAR <small>TÜRKİYE EDITION</small></div><div class="location" id="location">AYI KÖYÜ</div></div><div class="stats"><span>🪙 <b id="coins">0</b></span><span>💎 <b id="gems">0</b></span></div></div>
+<div id="hud"><div class="hud-left"><div class="brand">🐻 SUPER BEAR <small>TÜRKİYE EDITION</small></div><div class="location" id="location">AYI KÖYÜ</div></div><div class="stats"><span class="life" id="lifeDisplay">❤️ ❤️ ❤️</span><span>🪙 <b id="coins">0</b></span></div></div>
 <div id="message"></div>
 <div id="menu" class="screen"><div class="menu-card"><div class="logo-bear">🐻</div><div class="eyebrow">BÜYÜK MACERA BAŞLIYOR</div><h1>SUPER BEAR<br><em>ADVENTURE</em></h1><div class="edition">TÜRKİYE EDITION</div><p class="menu-sub">Kendi maceranı seç ve keşfet!</p><div class="slots"><button class="slot" data-slot="A"><b>KAYIT A</b><span id="slotA">Yeni Oyun</span></button><button class="slot" data-slot="B"><b>KAYIT B</b><span id="slotB">Yeni Oyun</span></button><button class="slot" data-slot="C"><b>KAYIT C</b><span id="slotC">Yeni Oyun</span></button></div><button id="play" class="main-button">OYUNA BAŞLA ▶</button><div class="menu-foot">Bir kayıt seç • Ayı Köyü'nden maceraya çık</div></div></div>
-<div id="mapPanel" class="screen hidden"><div class="map-card"><button id="closeMap" class="close">✕</button><div class="eyebrow">TAŞ GEÇİT ALANI</div><h2>HARİTA SEÇ</h2><p>Gitmek istediğin dünyayı seç.</p><div class="worlds"><button data-world="1" class="world turtle"><strong>🐢 KAPLUMBAĞA KÖYÜ</strong><small>Yeşil tepeler • Taş evler</small></button><button data-world="2" class="world snow"><strong>❄️ KAR VADİSİ</strong><small>Buzullar • Karlı dağlar</small></button><button data-world="3" class="world desert"><strong>🏜️ BEEMOTHEP ÇÖLÜ</strong><small>Kum tepeleri • Antik tapınak</small></button><button data-world="0" class="world home"><strong>🏡 AYI KÖYÜ</strong><small>Başlangıç köyüne dön</small></button></div></div></div>
+<div id="mapPanel" class="screen hidden"><div class="map-card"><button id="closeMap" class="close">✕</button><div class="eyebrow">TAŞ GEÇİT ALANI</div><h2>HARİTA SEÇ</h2><p>Gitmek istediğin dünyayı seç.</p><div class="worlds"><button data-world="1" class="world turtle"><strong>🐢 1. KAPLUMBAĞA KÖYÜ</strong><small>İlk macera • Yeşil tepeler ve taş evler</small></button><button data-world="2" class="world snow"><strong>❄️ 2. KAR VADİSİ</strong><small>Buzullar • Karlı dağlar</small></button><button data-world="3" class="world desert"><strong>🏜️ 3. BEEMOTHEP ÇÖLÜ</strong><small>Kum tepeleri • Antik tapınak</small></button><button data-world="0" class="world home"><strong>🏡 AYI KÖYÜ</strong><small>Doğduğun yer • Başlangıç köyüne dön</small></button></div></div></div>
 <div id="pause" class="screen hidden"><div class="pause-card"><h2>MACERA DURAKLATILDI</h2><button id="continue">DEVAM ET</button><button id="save">KAYDI KAYDET</button><button id="toMenu">ANA MENÜ</button></div></div>
 <div id="joystick"><div id="stick"></div></div><div id="actions"><button id="roll" aria-label="Yuvarlan">↻</button><button id="jump" aria-label="Zıpla">A</button></div><button id="mapBtn">🗺</button><button id="pauseBtn">Ⅱ</button>
 `;
 
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x8bd4f5);scene.fog=new THREE.Fog(0x8bd4f5,65,155);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,240);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,240);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.prepend(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe5f6ff,0x76634b,2.1));
@@ -75,16 +75,16 @@ ball(bear,0,1.86,.4,.31,.22,.17,muzzle);ball(bear,0,1.93,.55,.11,.08,.07,nose);
 for(const x of [-.2,.2]){ball(bear,x,2.12,.39,.065,.085,.05,eye);ball(bear,x-.02,2.15,.435,.022,.025,.018,M.white)}
 const limbs=[];
 for(const x of [-.43,.43]){const arm=new THREE.Group();arm.position.set(x,1.42,0);ball(arm,0,-.38,0,.2,.48,.21,fur);bear.add(arm);limbs.push(arm);const leg=new THREE.Group();leg.position.set(x*.67,.48,0);ball(leg,0,-.2,.08,.24,.34,.3,fur);ball(leg,0,-.34,.25,.27,.13,.35,nose);bear.add(leg);limbs.push(leg)}
-bear.position.set(0,0,8);
-let coins=[],coinCount=0,worldId=0,slot='A',playing=false,velY=0,grounded=true,yaw=0,moveX=0,moveY=0,camDrag=false,lastX=0,rollTime=0;
+bear.scale.setScalar(1.22);bear.position.set(0,0,8);
+let coins=[],coinCount=0,worldId=0,slot='A',playing=false,velY=0,grounded=true,yaw=0,moveX=0,moveY=0,camDrag=false,lastX=0,rollTime=0,lives=3,capitaleRewarded=false,invulnerable=0;
 const menu=document.querySelector('#menu'),pause=document.querySelector('#pause'),mapPanel=document.querySelector('#mapPanel');
 const worldNames=['AYI KÖYÜ','KAPLUMBAĞA KÖYÜ','KAR VADİSİ','BEEMOTHEP ÇÖLÜ'];
 function saveKey(){return 'sba_turkiye_slot_'+slot}
 function showMsg(t){const el=document.querySelector('#message');el.textContent=t;el.classList.add('show');clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>el.classList.remove('show'),2500)}
 function updateSlotLabels(){for(const s of ['A','B','C']){let d=JSON.parse(localStorage.getItem('sba_turkiye_slot_'+s)||'null');document.querySelector('#slot'+s).textContent=d?'Kaydedildi • '+worldNames[d.world||0]:'Yeni Oyun'}}
-function saveGame(){localStorage.setItem(saveKey(),JSON.stringify({x:bear.position.x,y:bear.position.y,z:bear.position.z,coins:coinCount,world:worldId,yaw}));updateSlotLabels();showMsg('Kayıt '+slot+' kaydedildi!')}
-function loadSlot(s){slot=s;const d=JSON.parse(localStorage.getItem(saveKey())||'null');coinCount=d?.coins||0;worldId=d?.world||0;yaw=d?.yaw||0;coins=makeWorld(worldId);bear.position.set(d?.x||0,d?.y||0,d?.z??8);document.querySelector('#coins').textContent=coinCount;document.querySelector('#location').textContent=worldNames[worldId];menu.classList.add('hidden');playing=true;showMsg(d?'Kayıt '+slot+' yüklendi!':'Ayı Köyü’ne hoş geldin! Maceran başlıyor.')}
-function goWorld(id){worldId=id;coins=makeWorld(id);bear.position.set(0,0,id===0?8:12);velY=0;grounded=true;document.querySelector('#location').textContent=worldNames[id];mapPanel.classList.add('hidden');playing=true;showMsg(worldNames[id]+' dünyasına hoş geldin!')}
+function renderLives(){document.querySelector('#lifeDisplay').textContent='❤️ '.repeat(Math.max(0,lives))+'🖤 '.repeat(Math.max(0,6-lives));}\nfunction saveGame(){localStorage.setItem(saveKey(),JSON.stringify({x:bear.position.x,y:bear.position.y,z:bear.position.z,coins:coinCount,world:worldId,yaw,lives,capitaleRewarded}));updateSlotLabels();showMsg('Kayıt '+slot+' kaydedildi!')}
+function loadSlot(s){slot=s;const d=JSON.parse(localStorage.getItem(saveKey())||'null');coinCount=d?.coins||0;worldId=d?.world||0;yaw=d?.yaw||0;lives=d?.lives??3;capitaleRewarded=d?.capitaleRewarded??false;renderLives();coins=makeWorld(worldId);bear.position.set(d?.x||0,d?.y||0,d?.z??8);document.querySelector('#coins').textContent=coinCount;document.querySelector('#location').textContent=worldNames[worldId];menu.classList.add('hidden');playing=true;showMsg(d?'Kayıt '+slot+' yüklendi!':'Ayı Köyü’ne hoş geldin! Maceran başlıyor.')}
+function goWorld(id){worldId=id;coins=makeWorld(id);bear.position.set(0,0,id===0?8:12);velY=0;grounded=true;lives=3;renderLives();document.querySelector('#location').textContent=worldNames[id];mapPanel.classList.add('hidden');playing=true;showMsg(worldNames[id]+' dünyasına hoş geldin!')}
 document.querySelectorAll('.slot').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');slot=b.dataset.slot;document.querySelector('#play').textContent='KAYIT '+slot+' İLE OYNA ▶'}));
 document.querySelector('#play').onclick=()=>loadSlot(slot);
 document.querySelector('#continue').onclick=()=>{pause.classList.add('hidden');playing=true};
@@ -94,7 +94,7 @@ document.querySelector('#pauseBtn').onclick=()=>{if(playing){playing=false;pause
 document.querySelector('#mapBtn').onclick=()=>{if(playing){playing=false;mapPanel.classList.remove('hidden')}};
 document.querySelector('#closeMap').onclick=()=>{mapPanel.classList.add('hidden');playing=true};
 document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>goWorld(Number(b.dataset.world)));
-document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();if(playing&&grounded){velY=9;grounded=false}});
+document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();if(playing&&grounded){velY=10;grounded=false}});
 document.querySelector('#roll').addEventListener('pointerdown',()=>{if(playing){rollTime=.45}});
 const joy=document.querySelector('#joystick'),stick=document.querySelector('#stick');let joyId=null;
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);updateJoy(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)updateJoy(e)});
@@ -103,16 +103,16 @@ function joyEnd(e){if(e.pointerId===joyId){joyId=null;moveX=moveY=0;stick.style.
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.34){camDrag=true;lastX=e.clientX}});renderer.domElement.addEventListener('pointermove',e=>{if(camDrag){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}});renderer.domElement.addEventListener('pointerup',()=>camDrag=false);renderer.domElement.addEventListener('pointercancel',()=>camDrag=false);
 const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);
- if(playing){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dir=forward.multiplyScalar(-moveY).add(right.multiplyScalar(moveX));if(dir.lengthSq()>.015){dir.normalize();bear.position.addScaledVector(dir,dt*7);bear.rotation.y=Math.atan2(dir.x,dir.z);limbs[0].rotation.x=Math.sin(performance.now()*.012)*.5;limbs[1].rotation.x=-limbs[0].rotation.x;limbs[2].rotation.x=-limbs[0].rotation.x;limbs[3].rotation.x=limbs[0].rotation.x}
+ if(playing){if(invulnerable>0)invulnerable-=dt;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dir=forward.multiplyScalar(-moveY).add(right.multiplyScalar(moveX));if(dir.lengthSq()>.015){dir.normalize();bear.position.addScaledVector(dir,dt*7);bear.rotation.y=Math.atan2(dir.x,dir.z);limbs[0].rotation.x=Math.sin(performance.now()*.012)*.5;limbs[1].rotation.x=-limbs[0].rotation.x;limbs[2].rotation.x=-limbs[0].rotation.x;limbs[3].rotation.x=limbs[0].rotation.x}
   velY-=22*dt;bear.position.y+=velY*dt;if(bear.position.y<=0){bear.position.y=0;velY=0;grounded=true}
   bear.position.x=THREE.MathUtils.clamp(bear.position.x,-53,53);bear.position.z=THREE.MathUtils.clamp(bear.position.z,-53,53);
   if(rollTime>0){rollTime-=dt;bear.rotation.z=Math.sin(rollTime*18)*.65}else bear.rotation.z=0;
-  for(const c of coins){if(c.visible&&c.position.distanceTo(bear.position.clone().add(new THREE.Vector3(0,1,0)))<1.4){c.visible=false;coinCount++;document.querySelector('#coins').textContent=coinCount;showMsg('Altın topladın! 🪙') }c.rotation.z+=dt*1.7}
+  for(const c of coins){if(c.visible&&c.position.distanceTo(bear.position.clone().add(new THREE.Vector3(0,1,0)))<1.4){c.visible=false;coinCount++;document.querySelector('#coins').textContent=coinCount;showMsg('Altın topladın! 🪙')}c.rotation.z+=dt*1.7}\n  // Capitale, Ayı Köyü meydanında can veren köy koruyucusu. Bir kayıt dosyasında bir kez 6 cana tamamlar.\n  if(worldId===0&&!capitaleRewarded&&bear.position.distanceTo(new THREE.Vector3(0,0,3))<3.2){capitaleRewarded=true;lives=6;renderLives();showMsg('CAPITALE: Sana 6 can verdim! ❤️');}\n  if(invulnerable<=0&&lives>0&&Math.abs(bear.position.x)>50){lives--;renderLives();invulnerable=1.5;bear.position.set(0,0,8);showMsg('Dikkat! Bir can kaybettin.');}\n  if(lives<=0){playing=false;pause.classList.remove('hidden');document.querySelector('.pause-card h2').textContent='CANLARIN BİTTİ!';showMsg('Kayıtlı konumundan yeniden başlamak için devam et.');lives=3;renderLives();}
  }
  // Third-person camera stays behind bear, never blocks the character
  const desired=new THREE.Vector3(bear.position.x-Math.sin(yaw)*8,bear.position.y+4.1,bear.position.z+Math.cos(yaw)*8);
  camera.position.lerp(desired,.11);camera.lookAt(bear.position.x,bear.position.y+1.15,bear.position.z);
  renderer.render(scene,camera);
 }
-coins=makeWorld(0);updateSlotLabels();animate();
+coins=makeWorld(0);renderLives();updateSlotLabels();animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
