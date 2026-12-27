@@ -77,7 +77,6 @@ function makeWorld(id){
   box(worldGroup,0,1,-18,14,1,7,mat(0xb58a55));box(worldGroup,0,2,-17,10,2,4,mat(0x987044));
   // desert ruins and tall rock formations
   for(let i=0;i<9;i++){let x=-38+i*9;box(worldGroup,x,2,28+(i%2)*4,4,4,3,mat(0xb58a55));box(worldGroup,x,4.8,28+(i%2)*4,4.6,.8,3.6,mat(0x987044))}
- }
  } else if(id===4){ // Dev Ev: giant furniture and indoor obstacle course
   const floor=mat(0xc99d75);box(worldGroup,0,.2,0,110,.5,110,floor);
   for(let x of [-35,35])for(let z of [-35,35])box(worldGroup,x,15,z,3,30,3,mat(0xf1e4d0));
