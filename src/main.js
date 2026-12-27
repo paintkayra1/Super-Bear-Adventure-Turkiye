@@ -43,7 +43,9 @@ function makeWorld(id){
   // central stone plaza and map portal stones
   box(worldGroup,0,.03,3,18,.45,13,mat(0xb7aa91));
   addCapitale();
-  for(let i=0;i<4;i++){const x=-15+i*10;rock(worldGroup,x,1,-28,2,2.6,1.4,mat([0x55b66b,0x8bd9f5,0xf0b45a,0xd6c8a2][i]));}
+  // Three clearly marked, walk-through world gates in the village square
+  const gateMats=[mat(0x5aaf50),mat(0x8eddf5),mat(0xe5a34c)];
+  for(let i=0;i<3;i++){const x=(i-1)*15,z=-29;const g=new THREE.Group();const left=new THREE.Mesh(new THREE.CylinderGeometry(.55,.7,5,10),M.stone);left.position.set(-2.8,2.5,0);g.add(left);const right=left.clone();right.position.x=2.8;g.add(right);const arch=new THREE.Mesh(new THREE.TorusGeometry(2.8,.45,12,36,Math.PI),gateMats[i]);arch.position.set(0,5,0);arch.rotation.z=Math.PI;g.add(arch);const portal=new THREE.Mesh(new THREE.CircleGeometry(2.35,32),new THREE.MeshBasicMaterial({color:[0x66d66b,0x8edfff,0xffbd59][i],transparent:true,opacity:.42,side:THREE.DoubleSide}));portal.position.set(0,2.8,.1);g.add(portal);g.position.set(x,0,z);worldGroup.add(g);}
  } else if(id===1){ // Kaplumbağa Köyü
   for(let i=0;i<22;i++){let a=i*2.4,r=17+(i%5)*5;tree(worldGroup,Math.cos(a)*r,Math.sin(a)*r,.9+(i%3)*.18)}
   house(worldGroup,-12,-10,0xe5c77f);house(worldGroup,0,-18,0xb2d8a2);house(worldGroup,13,-8,0xe6a2a2);house(worldGroup,-17,9,0xd4c0ed);house(worldGroup,16,13,0xf0d18b);
@@ -120,12 +122,12 @@ document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefa
 document.querySelector('#roll').addEventListener('pointerdown',()=>{if(playing){rollTime=.45}});
 const joy=document.querySelector('#joystick'),stick=document.querySelector('#stick');let joyId=null;
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);updateJoy(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)updateJoy(e)});
-function updateJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,len=Math.max(1,Math.hypot(dx,dy)),k=Math.min(1,43/len);moveX=dx/43*k;moveY=-dy/43*k;stick.style.transform=`translate(${moveX*36}px,${-moveY*36}px)`}
+function updateJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,limit=Math.min(r.width,r.height)*.34,len=Math.hypot(dx,dy),k=len>limit?limit/len:1;const nx=dx*k,ny=dy*k;moveX=THREE.MathUtils.clamp(nx/limit,-1,1);moveY=THREE.MathUtils.clamp(-ny/limit,-1,1);if(Math.abs(moveX)<.08)moveX=0;if(Math.abs(moveY)<.08)moveY=0;stick.style.transform=`translate(${nx}px,${ny}px)`}
 function joyEnd(e){if(e.pointerId===joyId){joyId=null;moveX=moveY=0;stick.style.transform='translate(0,0)'}}joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.34){camDrag=true;lastX=e.clientX;lastY=e.clientY}});renderer.domElement.addEventListener('pointermove',e=>{if(camDrag){const dx=e.clientX-lastX,dy=e.clientY-lastY;yaw+=(cameraPrefs.invertX?1:-1)*dx*.006;camPitch=THREE.MathUtils.clamp(camPitch+(cameraPrefs.invertY?-1:1)*dy*.006,-1.4,1.5);lastX=e.clientX;lastY=e.clientY}});renderer.domElement.addEventListener('pointerup',()=>camDrag=false);renderer.domElement.addEventListener('pointercancel',()=>camDrag=false);
 const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);
- if(playing){if(invulnerable>0)invulnerable-=dt;if(worldId===0&&bear.position.z<-23&&Math.abs(bear.position.x)<35){playing=false;mapPanel.classList.remove('hidden');showMsg('Dünya kapısına geldin!');}const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dir=forward.multiplyScalar(moveY).add(right.multiplyScalar(moveX));if(dir.lengthSq()>.015){dir.normalize();bear.position.addScaledVector(dir,dt*7);bear.rotation.y=Math.atan2(dir.x,dir.z);limbs[0].rotation.x=Math.sin(performance.now()*.012)*.5;limbs[1].rotation.x=-limbs[0].rotation.x;limbs[2].rotation.x=-limbs[0].rotation.x;limbs[3].rotation.x=limbs[0].rotation.x}
+ if(playing){if(invulnerable>0)invulnerable-=dt;if(worldId===0){const gates=[-15,0,15];const nearGate=gates.findIndex(x=>Math.hypot(bear.position.x-x,bear.position.z+29)<4.2);if(nearGate>=0){playing=false;mapPanel.classList.remove('hidden');showMsg('Taş geçit: gitmek istediğin haritayı seç.');}}const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const inputLen=Math.min(1,Math.hypot(moveX,moveY));const dir=forward.multiplyScalar(moveY).add(right.multiplyScalar(moveX));if(dir.lengthSq()>.015){dir.normalize();bear.position.addScaledVector(dir,dt*7*inputLen);bear.rotation.y=Math.atan2(dir.x,dir.z);limbs[0].rotation.x=Math.sin(performance.now()*.012)*.5;limbs[1].rotation.x=-limbs[0].rotation.x;limbs[2].rotation.x=-limbs[0].rotation.x;limbs[3].rotation.x=limbs[0].rotation.x}
   velY-=22*dt;bear.position.y+=velY*dt;if(bear.position.y<=0){bear.position.y=0;velY=0;grounded=true}
   bear.position.x=THREE.MathUtils.clamp(bear.position.x,-53,53);bear.position.z=THREE.MathUtils.clamp(bear.position.z,-53,53);
   if(rollTime>0){rollTime-=dt;bear.rotation.z=Math.sin(rollTime*18)*.65}else bear.rotation.z=0;
@@ -136,7 +138,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   if(lives<=0){playing=false;pause.classList.remove('hidden');document.querySelector('.pause-card h2').textContent='CANLARIN BİTTİ!';showMsg('Kayıtlı konumundan yeniden başlamak için devam et.');lives=6;renderLives();}
  }
  // Third-person camera stays behind bear, never blocks the character
- const desired=new THREE.Vector3(bear.position.x-Math.sin(yaw)*5.1,bear.position.y+2.7+camPitch*2.2,bear.position.z+Math.cos(yaw)*5.1);
+ const cameraDistance=5.1;const desired=new THREE.Vector3(bear.position.x-Math.sin(yaw)*cameraDistance,bear.position.y+2.7+camPitch*2.2,bear.position.z+Math.cos(yaw)*cameraDistance);
  camera.position.lerp(desired,.19);camera.lookAt(bear.position.x,bear.position.y+1.35,bear.position.z);
  renderer.render(scene,camera);
 }
